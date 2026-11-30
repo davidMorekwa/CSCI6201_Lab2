@@ -34,6 +34,7 @@ def evaluate_random_forest():
     results_df.to_csv((CURR_DIR/"results"/"random_forest_predictions.cvs"), index=False, float_format="%.2f")
 
 def plot_evaluation():
+    _, _, _, x_test, _, _ = random_forest_model()
     df = pd.read_csv((CURR_DIR/"results"/"random_forest_predictions.cvs"))
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
 
@@ -55,5 +56,31 @@ def plot_evaluation():
 
     plt.tight_layout()
     plt.savefig((CURR_DIR/"figures"/"random_forest_performance.png"), dpi=300)
+
+    y_actual = df["y_actual"]
+    y_pred = df["y_pred"]
+    residuals = y_actual - y_pred
+    max_abs = np.percentile(np.abs(residuals), 98)
+
+    fig, axes = plt.subplots(1, 1, figsize=(7, 5.5), sharex=True, sharey=True)
+
+    # Signed residual map
+    sc1 = axes.scatter(
+        x_test["Longitude"],
+        x_test["Latitude"],
+        c=residuals,
+        cmap="coolwarm",
+        vmin=-max_abs,
+        vmax=max_abs,
+        alpha=0.45,
+        s=12,
+    )
+    axes.set_title("Signed Residuals (y_test - y_pred)")
+    axes.set_xlabel("Longitude")
+    axes.set_ylabel("Latitude")
+    plt.colorbar(sc1, ax=axes, label="Residual ($100k)")
+    plt.tight_layout()
+    plt.savefig((CURR_DIR/"figures"/"random_forest_error_maps.png"))
+
 
 plot_evaluation()
