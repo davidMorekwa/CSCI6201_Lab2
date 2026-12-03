@@ -10,7 +10,7 @@ def split_dataset(dataset):
     y = dataset.target
     print(x.shape)
     print(y.shape)
-    x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.3, random_state=42)
+    x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
     print(x_train.shape)
     print(y_train.shape)
     return x_train, x_test, y_train, y_test

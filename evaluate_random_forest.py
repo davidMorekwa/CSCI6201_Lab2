@@ -82,5 +82,6 @@ def plot_evaluation():
     plt.tight_layout()
     plt.savefig((CURR_DIR/"figures"/"random_forest_error_maps.png"))
 
-
-plot_evaluation()
+if __name__ == "__main__":
+    evaluate_random_forest()
+    plot_evaluation()
