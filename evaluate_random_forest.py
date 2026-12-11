@@ -9,9 +9,9 @@ from load import load_dataset
 
 CURR_DIR = Path(__file__).resolve().parent
 
-def evaluate_random_forest():
+model, search, x_train, x_test, y_train, y_test = random_forest_model()
 
-    model, search, x_train, x_test, y_train, y_test = random_forest_model()
+def evaluate_random_forest():
     y_pred = model.predict(x_test)
     errors = y_test - y_pred
     mse = mean_squared_error(y_test, y_pred)
@@ -32,9 +32,10 @@ def evaluate_random_forest():
     (CURR_DIR / "results").mkdir(exist_ok=True)
     (CURR_DIR / "results" / "random_forest_preliminary_results.txt").write_text(report, encoding="utf-8")
     results_df.to_csv((CURR_DIR/"results"/"random_forest_predictions.cvs"), index=False, float_format="%.2f")
+    print(f"Saved {CURR_DIR}/results/random_forest_predictions.cvs \n")
 
 def plot_evaluation():
-    _, _, _, x_test, _, _ = random_forest_model()
+    # _, _, _, x_test, _, _ = random_forest_model()
     df = pd.read_csv((CURR_DIR/"results"/"random_forest_predictions.cvs"))
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
 
@@ -56,6 +57,7 @@ def plot_evaluation():
 
     plt.tight_layout()
     plt.savefig((CURR_DIR/"figures"/"random_forest_performance.png"), dpi=300)
+    print(f"Saved {CURR_DIR}/figures/random_forest_performance.png\n")
 
     y_actual = df["y_actual"]
     y_pred = df["y_pred"]
@@ -81,6 +83,7 @@ def plot_evaluation():
     plt.colorbar(sc1, ax=axes, label="Residual ($100k)")
     plt.tight_layout()
     plt.savefig((CURR_DIR/"figures"/"random_forest_error_maps.png"))
+    print(f"Saved {CURR_DIR}/figures/random_forest_error_maps.png")
 
 if __name__ == "__main__":
     evaluate_random_forest()
