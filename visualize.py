@@ -24,6 +24,7 @@ def plot_scatter_plot(dataset_df):
     cbar.set_label("Median House Value")
     figures_dir = get_figures_directory()
     plt.savefig( figures_dir / "geo-scatter.png")
+    print(f"Saved {figures_dir}/geo-scatter.png")
     plt.close()  # close it so the next chart doesn't draw on top
 
 def plot_histogram(dataset_df):
@@ -37,6 +38,7 @@ def plot_histogram(dataset_df):
     plt.ylabel("Number")
     figures_dir = get_figures_directory()
     plt.savefig(figures_dir / "house-value-histogram.png")
+    print(f"Saved {figures_dir}/house-value-histogram.png")
     plt.close()
 
 # plot_scatter_plot(dataset_df)
