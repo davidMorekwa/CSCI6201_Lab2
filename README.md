@@ -44,7 +44,6 @@ Note: this dataset is listed under scikit-learn's Real World Datasets rather tha
 
 ```
 pip install -r requirements.txt
-python explore.py     # exploratory analysis
 python main.py        # charts + model
 python test.py        # run tests
 ```
