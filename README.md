@@ -78,7 +78,6 @@ Test-set results on 4,128 districts (MAE in $100,000s):
 | Baseline (predicts the average) | 0.906 | 0.000 |
 | Linear Regression | 0.533 | 0.576 |
 | Linear Regression + engineered features | 0.535 | 0.575 |
-| Random Forest (default) | 0.328 | 0.805 |
 | Random Forest (tuned) | 0.32 | 0.81 |
 
 - **RQ1:** Random Forest cuts Linear Regression's average error by about 38%.
@@ -87,4 +86,4 @@ Test-set results on 4,128 districts (MAE in $100,000s):
 
 ## Tools
 
-Python, pandas, NumPy, scikit-learn and Matplotlib. Code was run in Google Colab.
+Python, pandas, NumPy, scikit-learn and Matplotlib
