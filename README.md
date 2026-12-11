@@ -1,81 +1,90 @@
-# Predicting California House Values
+# Predicting California House Values : Linear Regression versus Random Forest
 
-CSCI 6201 Final Project, Lab 2 Checkpoint
+CSCI 6201 Software Fundamentals, Final Project (The George Washington University, Fall 2026)
+
+## Project Goal
+
+We predict the median house value of California districts and compare a simple model (Linear Regression) with a more flexible one (Random Forest). We also study where Linear Regression makes its biggest mistakes.
+
+**Research questions**
+
+1. **RQ1:** How much more accurately does a Random Forest predict median house values than Linear Regression and a simple baseline?
+2. **RQ2:** Where does Linear Regression make its largest errors, and do engineered features reduce them?
+
+The full write-up is in the report: [CSCI6201_Final_Report.pdf](CSCI6201_Final_Report.pdf)
 
 ## Team Members
 
-- David Morekwa
-- Yehowashidaa Ashong-Kotei
+- **Yehowashidaa Ashong-Kotei:** shared evaluation code, baseline and Linear Regression, RQ2 analysis, figures and report
+- **David Morekwa:** data loading, exploratory visualizations, Random Forest (tuning and evaluation), single-command pipeline (`main.py`)
 
 ## Dataset
 
-**California Housing** (from scikit-learn)
+**California Housing** from scikit-learn (Real World Datasets), loaded with `fetch_california_housing`.
 
-- 20,640 samples (each one is a district in California, from the 1990 US Census)
+- 20,640 districts from the 1990 US Census
 - 8 features: median income, house age, average rooms, average bedrooms, population, average occupancy, latitude and longitude
-- Target: `MedHouseVal`, the median house value in the district (in units of $100,000)
+- Target: `MedHouseVal`, the median house value (in units of $100,000)
 - No missing values
-
-Note: this dataset is listed under scikit-learn's Real World Datasets rather than the Toy Datasets.
-
-## Problem Type
-
-**Regression**: we are predicting a number (house value), not a category.
-
-## Research Questions
-
-1. Can the available features (income, house age, location, etc.) be used to predict the median house value of a district?
-2. Which features are most strongly related to house value?
-3. How well does a simple Linear Regression model perform on this data?
-
-## Project Structure
-
-| File | What it does |
-|------|--------------|
-| `load.py` | Loads the California Housing dataset from scikit-learn |
-| `explore.py` | Exploratory analysis: shape, statistics, missing values, correlations |
-| `visualize.py` | Creates a geographic scatter plot and a histogram of house values |
-| `model.py` | Splits the data and trains a Linear Regression model |
-| `main.py` | Runs the full workflow: load, visualize, train and evaluate |
-| `test.py` | Unit tests for the helper functions and dataset loading |
-| `figures/` | Saved charts |
+- House values are capped at $500,000 (965 districts). We kept these districts and discuss the cap as a limitation in the report.
 
 ## How to Run
 
+Install the packages, then run everything with one command from the project folder:
+
 ```
 pip install -r requirements.txt
-python main.py        # charts + model
-python test.py        # run tests
+python main.py     # runs the whole project in order
+python test.py     # unit tests
 ```
 
-## Current Progress
+`main.py` runs each step in order and prints its results:
 
-- Dataset loads successfully, with 20,640 samples and 8 features and no missing values.
-- Exploratory analysis is complete: descriptive statistics, missing-value checks and correlations with the target.
-- Key findings from exploration:
-  - The average median house value is about $207,000.
-  - Median income has by far the strongest link to house value (correlation 0.69). No other feature is above 0.15.
-  - 965 districts are capped at exactly $500,000, so the true values for those districts may be higher.
-  - `AveRooms` has some extreme outliers (up to about 142 rooms per household), likely from districts with very few households.
-- Two visualizations created:
-  - **Geographic scatter plot** (`figures/geo-scatter.png`): The most expensive districts (yellow) are concentrated along the coast, especially around the San Francisco Bay Area and Los Angeles, while inland and northern districts are mostly lower in value. This suggests location matters a lot, even though latitude and longitude alone showed weak straight-line correlations with house value.
-  - **Histogram of house values** (`figures/house-value-histogram.png`): Most districts have median house values between about $100,000 and $250,000, and the distribution is skewed to the right. There is a sharp spike at $500,000, which comes from the cap in the original data rather than real prices.
-- A Linear Regression model was trained on 70% of the data and tested on the other 30%.
-- **Preliminary result:** Mean Squared Error = **0.53**. Taking the square root (about 0.73) puts this back in the original units, so the model's predictions are typically off by roughly $73,000. Since the average house value is about $207,000, this is a reasonable start but leaves clear room for improvement.
+1. Load the dataset
+2. Exploratory analysis (statistics, correlations)
+3. Visualizations (geographic scatter plot, histogram)
+4. Models: Lab 2 Linear Regression, baseline and Linear Regression with cross-validation (RQ1), tuned Random Forest (RQ1, takes a few minutes), and the RQ2 analysis
 
-## Next Steps for Final Project
+The dataset downloads automatically the first time. Charts are saved in `figures/` and tables in `results/`.
 
-**1. What is working so far?**
-The full workflow runs: loading the data, exploring it, creating charts, training a Linear Regression model and evaluating it. Basic unit tests pass.
+All models use the same 80/20 train/test split (`random_state=42`), so their results can be compared fairly.
 
-**2. What part of the project still needs work?**
-We only report one evaluation metric (MSE) and use a single model. We have not yet dealt with the house values that are capped at $500,000.
+## Files
 
-**3. What do we plan to add or improve?**
-- Add more metrics (Mean Absolute Error and R-squared) so results are easier to interpret
-- Try other models, such as a Decision Tree or Random Forest, and compare them with Linear Regression
-- Look at which features matter most to the model
-- Investigate how the $500,000 cap affects predictions
+| File | What it does |
+|------|--------------|
+| `load.py` | Loads the California Housing dataset |
+| `explore.py` | Exploratory analysis: shape, statistics, missing values, correlations |
+| `visualize.py` | Geographic scatter plot and histogram of house values |
+| `model.py` | Splits the data 80/20 and trains the Lab 2 Linear Regression |
+| `main.py` | Runs the whole project in order: load, explore, visualize, all models and the RQ2 analysis |
+| `evaluate.py` | Shared evaluation tools: data split, MAE, MSE, RMSE, R² and 5-fold cross-validation |
+| `linear_models.py` | Baseline (predicts the average) and Linear Regression, with results and coefficients |
+| `model_random_forest.py` | Tunes a Random Forest with randomized search, then trains the best version |
+| `evaluate_random_forest.py` | Evaluates the tuned Random Forest and draws its prediction and error charts |
+| `rq2_analysis.py` | RQ2 analysis: correlation heatmap, error map, errors by price range, engineered features |
+| `test.py` | Unit tests for the helper functions and dataset loading |
+| `figures/` | Saved charts used in the report |
+| `results/` | Saved result tables (CSV and text) |
+| `dataset_info.txt` | Short description of the dataset |
+| `CSCI6201_Final_Report.pdf` | Final report |
 
-**4. Questions for instructor feedback**
-- Should we remove the capped house values before modeling, or keep them?
+## Main Results
+
+Test-set results on 4,128 districts (MAE in $100,000s):
+
+| Model | MAE | R² |
+|-------|-----|----|
+| Baseline (predicts the average) | 0.906 | 0.000 |
+| Linear Regression | 0.533 | 0.576 |
+| Linear Regression + engineered features | 0.535 | 0.575 |
+| Random Forest (default) | 0.328 | 0.805 |
+| Random Forest (tuned) | 0.32 | 0.81 |
+
+- **RQ1:** Random Forest cuts Linear Regression's average error by about 38%.
+- **RQ2:** Linear Regression undervalues coastal and expensive districts and overvalues inland ones. Its errors are largest for districts at the $500,000 cap. Adding distance-to-city and other engineered features did not help.
+- **Main surprise:** latitude and longitude barely correlate with house value, yet location drives Linear Regression's biggest errors. Random Forest can combine location with other features; Linear Regression cannot.
+
+## Tools
+
+Python, pandas, NumPy, scikit-learn and Matplotlib. Code was run in Google Colab.
