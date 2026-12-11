@@ -1,4 +1,4 @@
-# Predicting California House Values : Linear Regression versus Random Forest
+# Predicting California House Values: Linear Regression versus Random Forest
 
 CSCI 6201 Software Fundamentals, Final Project (The George Washington University, Fall 2026)
 
@@ -78,7 +78,8 @@ Test-set results on 4,128 districts (MAE in $100,000s):
 | Baseline (predicts the average) | 0.906 | 0.000 |
 | Linear Regression | 0.533 | 0.576 |
 | Linear Regression + engineered features | 0.535 | 0.575 |
-| Random Forest (tuned) | 0.32 | 0.81 |
+| Random Forest (default) | 0.328 | 0.805 |
+| Random Forest (tuned) | 0.322 | 0.814 |
 
 - **RQ1:** Random Forest cuts Linear Regression's average error by about 38%.
 - **RQ2:** Linear Regression undervalues coastal and expensive districts and overvalues inland ones. Its errors are largest for districts at the $500,000 cap. Adding distance-to-city and other engineered features did not help.
@@ -86,4 +87,4 @@ Test-set results on 4,128 districts (MAE in $100,000s):
 
 ## Tools
 
-Python, pandas, NumPy, scikit-learn and Matplotlib
+Python, pandas, NumPy, scikit-learn and Matplotlib. Code was run in Google Colab.
