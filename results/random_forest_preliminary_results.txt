@@ -2,6 +2,6 @@ California Housing dataset regression model using RandomForest
 Training samples: 16512
 Test samples: 4128
 Fine Tuned Parameter Values: {'min_samples_split': 5, 'min_samples_leaf': 2, 'max_features': 'log2', 'max_depth': 25}
-Mean Squared error: 0.24
-r2-score: 0.81
-Mean Absolute Error: 0.32
+Mean Squared error: 0.243
+r2-score: 0.814
+Mean Absolute Error: 0.322

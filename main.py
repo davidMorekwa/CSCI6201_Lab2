@@ -3,7 +3,7 @@ from visualize import plot_scatter_plot, plot_histogram
 from model import train_model
 from explore import explore_dataset
 from linear_models import run_linear_models
-from evaluate_random_forest import evaluate_random_forest, plot_evaluation
+from evaluate_random_forest import run_random_forest_evaluation
 from rq2_analysis import run_rq2
 
 if __name__ == "__main__":
@@ -19,19 +19,15 @@ if __name__ == "__main__":
     plot_histogram(dataset.frame)
     print(f"\n=============4. MODELS==================")
     print("Train, Test, and evaluate the Machine Learning Models")
-    print(f"\n=============4.1 BASELINE MODELS==================")
-    #train and test model
-    train_model(dataset)
-    print(f"\n=============4.2 LINEAR REGRESSION MODEL==================")
+    print(f"\n=============4.1 LINEAR REGRESSION MODEL==================")
     table, model = run_linear_models(dataset)
     print("\n===== Results =====")
     print(table.round(3).to_string(index=False))
     print("\nSaved: results/linear_results.csv, results/linear_coefficients.csv,")
     print("       figures/linear-actual-vs-predicted.png")
-    print(f"\n=============4.3 RANDOM FOREST MODEL==================")
-    evaluate_random_forest()
-    plot_evaluation()
-    print(f"\n=============4.4 RESEARCH QUESTION 2 ANALYSIS==================")
+    print(f"\n=============4.2 RANDOM FOREST MODEL==================")
+    run_random_forest_evaluation()
+    print(f"\n=============4.3 RESEARCH QUESTION 2 ANALYSIS==================")
     by_price, comparison, lr_new_pred = run_rq2(dataset)
     print("===== Error by price range (MAE, $100,000s) =====")
     print(by_price.round(3).to_string())

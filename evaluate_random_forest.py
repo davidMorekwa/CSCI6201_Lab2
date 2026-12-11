@@ -9,9 +9,8 @@ from load import load_dataset
 
 CURR_DIR = Path(__file__).resolve().parent
 
-model, search, x_train, x_test, y_train, y_test = random_forest_model()
 
-def evaluate_random_forest():
+def evaluate_random_forest(model, search, x_train, x_test, y_test):
     y_pred = model.predict(x_test)
     errors = y_test - y_pred
     mse = mean_squared_error(y_test, y_pred)
@@ -27,14 +26,15 @@ def evaluate_random_forest():
     report = (f"California Housing dataset regression model using RandomForest\n"
                 f"Training samples: {len(x_train)}\nTest samples: {len(x_test)}\n"
                 f"Fine Tuned Parameter Values: {search.best_params_}\n"
-                f"Mean Squared error: {mse:.2f}\nr2-score: {r2:.2f}\nMean Absolute Error: {mae:.2f}\n"
+                f"Mean Squared error: {mse:.3f}\nr2-score: {r2:.3f}\nMean Absolute Error: {mae:.3f}\n"
                 )
     (CURR_DIR / "results").mkdir(exist_ok=True)
     (CURR_DIR / "results" / "random_forest_preliminary_results.txt").write_text(report, encoding="utf-8")
-    results_df.to_csv((CURR_DIR/"results"/"random_forest_predictions.cvs"), index=False, float_format="%.2f")
+    print(f"Saved {CURR_DIR}/results/random_forest_preliminary_results.txt \n")
+    results_df.to_csv((CURR_DIR/"results"/"random_forest_predictions.cvs"), index=False, float_format="%.3f")
     print(f"Saved {CURR_DIR}/results/random_forest_predictions.cvs \n")
 
-def plot_evaluation():
+def plot_evaluation(x_test):
     # _, _, _, x_test, _, _ = random_forest_model()
     df = pd.read_csv((CURR_DIR/"results"/"random_forest_predictions.cvs"))
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
@@ -85,6 +85,10 @@ def plot_evaluation():
     plt.savefig((CURR_DIR/"figures"/"random_forest_error_maps.png"))
     print(f"Saved {CURR_DIR}/figures/random_forest_error_maps.png")
 
+def run_random_forest_evaluation():
+    model, search, x_train, x_test, y_train, y_test = random_forest_model()
+    evaluate_random_forest(model, search, x_train, x_test, y_test)
+    plot_evaluation(x_test)
+
 if __name__ == "__main__":
-    evaluate_random_forest()
-    plot_evaluation()
+    run_random_forest_evaluation()

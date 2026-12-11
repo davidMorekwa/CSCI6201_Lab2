@@ -32,7 +32,7 @@ def random_forest_model():
         **search.best_params_, n_estimators=300, random_state=42, n_jobs=-1
     )
     best_rf_model.fit(x_train, y_train)
-
+    print("Done training random forest model")
     return best_rf_model, search, x_train, x_test, y_train, y_test
 
 # if __name__ == "__main__":
